@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieFlix - Watch Movies & TV Shows Free</title>
+    <meta name="description" content="Watch the latest movies and TV shows for free in HD quality">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="goHome(); return false;">
+                <span class="logo-icon">🎬</span>
+                <span class="logo-text">MovieFlix</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link active" onclick="navigateTo('home'); return false;">Home</a>
+                <a href="#" class="nav-link" onclick="navigateTo('movies'); return false;">Movies</a>
+                <a href="#" class="nav-link" onclick="navigateTo('tvshows'); return false;">TV Shows</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search movies..."
+                        onkeypress="if(event.key==='Enter')searchMovies()" oninput="liveSearch()">
+                    <button class="search-btn" onclick="searchMovies()">🔍</button>
+                </div>
+                <!-- Search Dropdown -->
+                <div class="search-dropdown hidden" id="searchDropdown"></div>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" onclick="navigateTo('home'); return false;">🏠 Home</a>
+        <a href="#" onclick="navigateTo('movies'); return false;">🎬 Movies</a>
+        <a href="#" onclick="navigateTo('tvshows'); return false;">📺 TV Shows</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Hero Slider -->
+        <section class="hero-slider" id="heroSlider">
+            <div class="hero-slides" id="heroSlides"></div>
+            <div class="hero-indicators" id="heroIndicators"></div>
+            <button class="hero-arrow hero-prev" onclick="prevSlide()">❮</button>
+            <button class="hero-arrow hero-next" onclick="nextSlide()">❯</button>
+        </section>
+
+        <!-- Home Sections -->
+        <div id="homeSections">
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">🔥</span> Trending Now</h2>
+                </div>
+                <div class="movie-slider" id="trendingSlider"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">🏆</span> Top 10 This Week</h2>
+                </div>
+                <div class="top10-container" id="top10Container"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">🎬</span> Popular Movies</h2>
+                </div>
+                <div class="movie-slider" id="popularMovies"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">📺</span> Popular TV Shows</h2>
+                </div>
+                <div class="movie-slider" id="popularTV"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">💥</span> Action</h2>
+                </div>
+                <div class="movie-slider" id="actionMovies"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">😂</span> Comedy</h2>
+                </div>
+                <div class="movie-slider" id="comedyMovies"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">🎭</span> Drama</h2>
+                </div>
+                <div class="movie-slider" id="dramaMovies"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">👻</span> Horror</h2>
+                </div>
+                <div class="movie-slider" id="horrorMovies"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="title-icon">🚀</span> Sci-Fi</h2>
+                </div>
+                <div class="movie-slider" id="scifiMovies"></div>
+            </section>
+        </div>
+
+        <!-- Category Page Section -->
+        <section class="section hidden" id="categorySection">
+            <div class="section-header">
+                <h2 class="section-title" id="categoryTitle">Category</h2>
+            </div>
+            <div class="movie-grid" id="categoryGrid"></div>
+            <div class="load-more">
+                <button class="btn btn-glow" id="loadMoreBtn" onclick="loadMore()">Load More</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Detail Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-info">
+                <img class="modal-poster" id="modalPoster" src="" alt="">
+                <div class="modal-details">
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span class="rating-badge" id="modalRating"></span>
+                        <span class="meta-item" id="modalYear"></span>
+                        <span class="meta-item" id="modalRuntime"></span>
+                    </div>
+                    <p class="modal-overview" id="modalOverview"></p>
+                    <div class="modal-genres" id="modalGenres"></div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary btn-glow btn-large" id="modalPlayBtn">
+                            <span class="btn-icon">▶</span> Watch Now
+                        </button>
+                    </div>
+                    <!-- TV Show Seasons/Episodes -->
+                    <div class="tv-episodes hidden" id="tvEpisodes">
+                        <h3>📺 Seasons & Episodes</h3>
+                        <div class="season-selector" id="seasonSelector"></div>
+                        <div class="episode-list" id="episodeList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="player-modal hidden" id="playerModal">
+        <div class="player-container">
+            <div class="player-header">
+                <h3 id="playerTitle">Now Playing</h3>
+                <div class="player-controls-top">
+                    <button class="control-btn" onclick="closePlayer()" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="player-servers" id="playerServers"></div>
+            <div class="player-wrapper">
+                <div class="player-frame" id="playerFrame">
+                    <iframe id="playerIframe" allowfullscreen
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
+                </div>
+                <!-- Touch overlay for skip -->
+                <div class="touch-overlay">
+                    <div class="touch-zone touch-left" id="touchLeft">
+                        <div class="skip-indicator hidden" id="skipBackIndicator">
+                            <span>◀◀</span>
+                            <span>-10s</span>
+                        </div>
+                    </div>
+                    <div class="touch-zone touch-right" id="touchRight">
+                        <div class="skip-indicator hidden" id="skipForwardIndicator">
+                            <span>▶▶</span>
+                            <span>+10s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Player Info Bar -->
+            <div class="player-info-bar">
+                <div class="player-tip">💡 Double-tap sides to skip • Use server buttons if video doesn't load</div>
+            </div>
+
+            <!-- Player Details Section -->
+            <div class="player-details-section">
+                <div class="player-content-wrapper">
+                    <div class="player-main-info">
+                        <h2 class="player-title-main" id="playerTitleMain"></h2>
+                        <div class="player-meta-tags" id="playerMeta"></div>
+                        <div class="player-genre-list" id="playerGenreTags"></div>
+                        <p class="player-overview-text" id="playerOverview"></p>
+                    </div>
+
+                    <div class="player-episodes-panel hidden" id="playerEpisodesContainer">
+                        <h3 class="episodes-heading">📺 Seasons & Episodes</h3>
+                        <div class="player-season-selector" id="playerSeasonSelector"></div>
+                        <div class="player-episode-list" id="playerEpisodeList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loader-container">
+            <div class="loader"></div>
+            <p class="loader-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">🎬</span>
+                <span class="logo-text">MovieFlix</span>
+            </div>
+            <p class="footer-desc">Watch the latest movies and TV shows for free in HD quality.</p>
+            <div class="footer-links">
+                <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+                <a href="#" onclick="navigateTo('movies'); return false;">Movies</a>
+                <a href="#" onclick="navigateTo('tvshows'); return false;">TV Shows</a>
+            </div>
+            <p class="footer-copyright">© 2024 MovieFlix. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
